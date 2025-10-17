@@ -1,0 +1,15 @@
+
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle23c-free
+    environment:
+      - ORACLE_PWD=TheSuperSecret1509!  # Change this password
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./scripts:/opt/oracle/scripts/startup  # For initialization scripts
+volumes:
+  oracle_data:
